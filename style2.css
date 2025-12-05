@@ -1,0 +1,382 @@
+/* --- 1. Cấu hình chung & Import Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Bảng màu từ link bạn gửi */
+    --primary-dark: #132440;   /* Nền chính */
+    --secondary-dark: #16476A; /* Nền phụ */
+    --accent-teal: #3B9797;    /* Điểm nhấn xanh */
+    --accent-red: #BF092F;     /* Điểm nhấn đỏ (cho nút/hover) */
+    --text-light: #ffffff;
+    --text-gray: #d1d5db;
+    --glass-bg: rgba(22, 71, 106, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth; /* Cuộn trang mượt mà */
+}
+
+body {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 2. Header & Navigation (Glassmorphism) --- */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 5%;
+    background: rgba(19, 36, 64, 0.85); /* Màu nền trong suốt */
+    backdrop-filter: blur(10px); /* Hiệu ứng làm mờ nền phía sau */
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo & Avatar Area */
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-teal);
+    transition: transform 0.3s ease;
+}
+
+.header-avatar:hover {
+    transform: rotate(360deg);
+}
+
+.header-logo {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Navigation Links */
+.header-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.header-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent-teal);
+    transition: width 0.3s ease;
+}
+
+.header-nav a:hover {
+    color: var(--accent-teal);
+}
+
+.header-nav a:hover::after {
+    width: 100%;
+}
+
+/* --- 3. Section Home (Hero Section) --- */
+.sec-home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    background: radial-gradient(circle at top right, var(--secondary-dark), var(--primary-dark));
+    position: relative;
+}
+
+.text-home {
+    max-width: 600px;
+    animation: slideInLeft 1s ease forwards;
+}
+
+.subtitle {
+    color: var(--accent-teal);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: white;
+    font-weight: 500;
+}
+
+.main-title span.auto-type {
+    color: #f5c857;
+    text-shadow: 0 0 10px rgba(191, 9, 47, 0.5);
+}
+
+/* Ảnh Hero: Hiệu ứng trôi lơ lửng */
+.picture-sec1 {
+    width: 450px;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    animation: floatImage 4s ease-in-out infinite;
+    /* Masking để ảnh mềm mại hơn nếu ảnh gốc không tách nền kỹ */
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+@keyframes floatImage {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- 4. Section About --- */
+.sec-about {
+    min-height: 100vh;
+    padding: 100px 10%;
+    background-color: var(--primary-dark);
+    display: flex;
+    align-items: flex-start; /* Căn trên cùng để đẹp hơn khi nội dung dài */
+    justify-content: center;
+    gap: 50px;
+}
+
+/* Ảnh section 2 */
+#picture-sec2 {
+    width: 400px;
+    border-radius: 20px;
+    box-shadow: -15px 15px 0 var(--secondary-dark), -15px 15px 0 2px var(--accent-teal);
+    transition: transform 0.3s;
+}
+
+#picture-sec2:hover {
+    transform: scale(1.02);
+}
+
+/* Phần nội dung bên phải */
+.right-sec2 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Các nút điều hướng (Giả lập Tabs) */
+.nav-sec2 {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.sec2-btn {
+    padding: 10px 25px;
+    background: transparent;
+    border: 2px solid var(--accent-teal);
+    color: var(--text-light);
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.sec2-btn:hover, .sec2-btn:focus {
+    background: var(--accent-teal);
+    box-shadow: 0 0 15px var(--accent-teal);
+}
+
+/* Phần Text - Tạo style dạng Card */
+.right-text {
+    /* Vì HTML không có JS để ẩn hiện tab, ta sẽ làm layout dạng danh sách dọc đẹp mắt */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 500px;
+    overflow-y: auto; /* Cho phép cuộn nếu nội dung dài */
+    padding-right: 10px;
+}
+
+/* Custom thanh cuộn cho đẹp */
+.right-text::-webkit-scrollbar {
+    width: 5px;
+}
+.right-text::-webkit-scrollbar-thumb {
+    background: var(--accent-teal);
+    border-radius: 10px;
+}
+
+.text-sec2 {
+    background: var(--secondary-dark);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 5px solid var(--accent-red);
+    transition: transform 0.3s ease;
+}
+
+.text-sec2:hover {
+    transform: translateX(10px);
+    background: rgba(22, 71, 106, 0.9);
+}
+
+.text-sec2 h1 {
+    font-size: 1.2rem;
+    color: var(--accent-teal);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.text-sec2 p {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+}
+
+.text-sec2 b {
+    color: var(--text-light);
+}
+
+/* --- 5. Responsive (Mobile) --- */
+@media (max-width: 992px) {
+    .sec-home {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding-top: 100px;
+    }
+    
+    .picture-sec1 {
+        width: 300px;
+        margin-bottom: 30px;
+    }
+
+    .sec-about {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #picture-sec2 {
+        width: 100%;
+        max-width: 350px;
+        margin-bottom: 30px;
+        box-shadow: none; /* Bỏ shadow phức tạp trên mobile */
+        border: 3px solid var(--accent-teal);
+    }
+
+    .nav-sec2 {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .header-nav {
+        display: none; /* Ẩn menu trên mobile cho đơn giản, hoặc cần thêm JS để làm burger menu */
+    }
+}
+/* =========================================
+   PHẦN SECTION PRODUCTION
+   ========================================= */
+
+/* Căn chỉnh khoảng cách cho section Production */
+#production {
+    padding: 60px 0;
+    min-height: 100vh; /* Chiều cao tối thiểu full màn hình */
+    background-color: #000; /* Hoặc màu nền chủ đạo của bạn */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Tùy chỉnh container chứa bảng để nó không bị quá rộng trên màn hình lớn */
+#production .tab-content {
+    width: 85%;
+    max-width: 1000px; /* Giới hạn chiều rộng tối đa cho đẹp */
+    margin: 0 auto;
+    animation: fadeIn 0.5s ease-in-out; /* Hiệu ứng hiện dần khi chuyển tab */
+}
+
+/* Tùy chỉnh Bảng (Table) */
+#production .table {
+    background: transparent; /* Nền trong suốt để ăn theo background web */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Đổ bóng cho bảng nổi lên */
+}
+
+#production .table thead th {
+    background-color: rgba(255, 255, 255, 0.1); /* Màu nền tiêu đề cột */
+    color: #00d2ff; /* Màu chữ tiêu đề (Màu xanh neon hoặc màu bạn thích) */
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #fff;
+}
+
+#production .table tbody td {
+    color: #ddd;
+    font-size: 1rem;
+    padding: 15px 10px; /* Tăng khoảng cách để bảng thoáng hơn */
+}
+
+/* Hiệu ứng hover cho dòng trong bảng */
+#production .table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Style cho nút Link Deploy (Truy cập) --- */
+#production .btn-outline-light {
+    border-radius: 50px; /* Bo tròn nút */
+    padding: 5px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+#production .btn-outline-light:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-3px); /* Nút bay lên nhẹ khi hover */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6); /* Hiệu ứng phát sáng */
+}
+
+/* Hiệu ứng chuyển động mượt */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

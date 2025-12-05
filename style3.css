@@ -1,0 +1,738 @@
+/* --- 1. Cấu hình chung & Import Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Bảng màu Tone Xanh Dương */
+    --primary-dark: #132440;   /* Nền chính */
+    --secondary-dark: #16476A; /* Nền phụ */
+    
+    --accent-blue: #3b82f6;    /* Điểm nhấn chính: Xanh dương sáng */
+    --accent-red: #f5c857;     /* Điểm nhấn đỏ #BF092F*/
+    
+    --text-light: #ffffff;
+    --text-gray: #d1d5db;
+    --glass-bg: rgba(22, 71, 106, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 2. Header & Navigation (Glassmorphism) --- */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 5%;
+    background: rgba(19, 36, 64, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo & Avatar Area */
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-blue);
+    transition: transform 0.3s ease;
+}
+
+.header-avatar:hover {
+    transform: rotate(360deg);
+}
+
+.header-logo {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Navigation Links */
+.header-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin-bottom: 0;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.header-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent-blue);
+    transition: width 0.3s ease;
+}
+
+.header-nav a:hover {
+    color: var(--accent-blue);
+}
+
+.header-nav a:hover::after {
+    width: 100%;
+}
+
+/* --- 3. Section Home (Hero Section) --- */
+.sec-home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    background: radial-gradient(circle at top right, var(--secondary-dark), var(--primary-dark));
+    position: relative;
+}
+
+.text-home {
+    max-width: 600px;
+    animation: slideInLeft 1s ease forwards;
+}
+
+.subtitle {
+    color: var(--accent-blue);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: white;
+    font-weight: 500;
+}
+
+.main-title span.auto-type {
+    color: #f5c857; 
+    text-shadow: 0 0 10px rgba(191, 9, 47, 0.5);
+}
+
+/* Ảnh Hero */
+.picture-sec1 {
+    width: 450px;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    animation: floatImage 4s ease-in-out infinite;
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+@keyframes floatImage {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- 4. Section Portfolio (Logic Tabs) --- */
+.sec-portfolio {
+    min-height: 100vh;
+    padding: 100px 10%;
+    background-color: var(--primary-dark);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 50px;
+}
+
+/* Ảnh section 2 */
+#picture-sec2 {
+    width: 400px;
+    border-radius: 20px;
+    box-shadow: -15px 15px 0 var(--secondary-dark), -15px 15px 0 2px var(--accent-blue);
+    transition: transform 0.3s;
+}
+
+#picture-sec2:hover {
+    transform: scale(1.02);
+}
+
+/* Phần nội dung bên phải */
+.right-sec2 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- Buttons Tabs --- */
+.nav-sec2 {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.sec2-btn {
+    padding: 10px 25px;
+    background: transparent;
+    border: 2px solid var(--accent-blue);
+    color: var(--text-light);
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.sec2-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 15px var(--accent-blue);
+}
+
+.sec2-btn.active {
+    background: var(--accent-blue);
+    color: white;
+    box-shadow: 0 0 15px var(--accent-blue);
+    transform: scale(1.05);
+}
+
+/* --- Khu vực hiển thị nội dung --- */
+.right-text {
+    min-height: 400px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+/* [SỬA LẠI] Logic hiển thị Tabs */
+.tab-content {
+    /* Mặc định ẩn tất cả các tab */
+    display: none; 
+    animation: fadeEffect 0.6s ease;
+}
+
+/* Ngoại lệ: Tab About (ID="about") sẽ hiện ra đầu tiên */
+#about {
+    display: block;
+}
+
+@keyframes fadeEffect {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Style Card nội dung */
+.text-sec2 {
+    background: var(--secondary-dark);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 5px solid var(--accent-blue);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.text-sec2:hover {
+    transform: translateX(10px);
+    background: rgba(22, 71, 106, 0.9);
+}
+
+.text-sec2 h1 {
+    font-size: 1.2rem;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.text-sec2 p {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+}
+
+.text-sec2 b {
+    color: var(--text-light);
+}
+
+/* Custom thanh cuộn */
+.right-text::-webkit-scrollbar {
+    width: 6px;
+}
+.right-text::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.right-text::-webkit-scrollbar-thumb {
+    background: var(--accent-blue);
+    border-radius: 10px;
+}
+
+/* --- 5. Responsive (Mobile) --- */
+@media (max-width: 992px) {
+    .sec-home {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding-top: 100px;
+    }
+    
+    .picture-sec1 {
+        width: 300px;
+        margin-bottom: 30px;
+    }
+
+    .sec-portfolio {
+        flex-direction: column;
+        align-items: center;
+        padding: 50px 5%;
+    }
+
+    #picture-sec2 {
+        width: 100%;
+        max-width: 350px;
+        margin-bottom: 30px;
+        box-shadow: none;
+        border: 3px solid var(--accent-blue);
+    }
+
+    .nav-sec2 {
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+    
+    .sec2-btn {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+
+    .header-nav {
+        display: none;
+    }
+}
+/* --- 4. Section Portfolio (Logic Tabs) --- */
+.sec-production {
+    min-height: 100vh;
+    padding: 100px 10%;
+    background-color: var(--secondary-dark);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 50px;
+}
+/* =========================================
+   PHẦN SECTION PRODUCTION (Update Color #16476A)
+   ========================================= */
+
+#production {
+    padding: 80px 0;
+    /* Dùng màu phong thủy của bạn làm nền chính */
+    background-color: #16476A; 
+    min-height: 100vh;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Container giới hạn độ rộng */
+.prod-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* --- Style cho từng dòng sản phẩm (Card) --- */
+.prod-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    
+    /* Nền thẻ tối hơn nền web một chút để tạo độ nổi */
+    background-color: #132440; 
+    /* Viền nhẹ màu xanh ngọc */
+    border: 1px solid rgba(59, 151, 151, 0.3); 
+    
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    cursor: default;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Hiệu ứng khi di chuột vào dòng */
+.prod-item:hover {
+    /* Đổi sang màu sáng hơn một chút hoặc hiệu ứng kính */
+    background-color: #1a4f7a; 
+    transform: translateX(10px); 
+    /* Viền sáng lên màu xanh ngọc */
+    border-color: var(--accent-blue); 
+    box-shadow: -5px 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Phần bên trái (Số + Tên) --- */
+.prod-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Số thứ tự */
+.prod-num {
+    font-size: 2rem;
+    font-weight: 800;
+    /* Màu xanh ngọc nhưng làm mờ đi */
+    color: rgba(59, 151, 151, 0.3); 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Khi hover vào dòng thì số sáng lên */
+.prod-item:hover .prod-num {
+    color: rgba(59, 151, 151, 0.8);
+    transition: color 0.3s ease;
+}
+
+/* Thông tin tên và công nghệ */
+.prod-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.prod-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.prod-tech {
+    font-size: 0.9rem;
+    /* Màu xám xanh nhạt cho chữ công nghệ */
+    color: #aabdd1; 
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* --- Nút Link (Live Demo) --- */
+.prod-link {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 10px 25px;
+    /* Viền nút màu trắng mờ */
+    border: 1px solid rgba(255, 255, 255, 0.4); 
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.prod-link .arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    margin-left: 5px;
+}
+
+/* Hiệu ứng hover nút */
+.prod-link:hover {
+    /* Nền nút đổi thành màu xanh ngọc #3B9797 */
+    background-color: #3B9797; 
+    border-color: #3B9797;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(59, 151, 151, 0.6); /* Phát sáng nhẹ */
+}
+
+.prod-link:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 768px) {
+    .prod-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .prod-link {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+    }
+    
+    .prod-left {
+        width: 100%;
+    }
+}
+/* =========================================
+   STYLE RIÊNG CHO TAB GRAPHIC DESIGN
+   ========================================= */
+
+/* Tạo lưới hiển thị (Grid Layout) */
+.graphic-grid {
+    display: grid;
+    /* Tự động chia cột: Tối thiểu 280px, còn lại chia đều */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px; /* Khoảng cách giữa các ô */
+    width: 100%;
+    padding-bottom: 50px;
+}
+
+/* Khung bao ngoài của mỗi sản phẩm Graphic */
+.graphic-item {
+    background-color: #132440; /* Màu nền thẻ tối */
+    border: 1px solid rgba(59, 151, 151, 0.3); /* Viền xanh ngọc mờ */
+    border-radius: 15px;
+    overflow: hidden; /* Để bo góc ảnh không bị lòi ra */
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hiệu ứng hover cả thẻ */
+.graphic-item:hover {
+    transform: translateY(-10px); /* Bay lên nhẹ */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border-color: #3B9797;
+}
+
+/* Phần chứa hình ảnh */
+.graphic-img-box {
+    width: 100%;
+    height: 200px; /* Chiều cao cố định cho ảnh đều nhau */
+    overflow: hidden;
+}
+
+.graphic-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cắt ảnh vừa khung mà không bị méo */
+    transition: transform 0.5s ease;
+}
+
+/* Zoom ảnh khi hover */
+.graphic-item:hover .graphic-img {
+    transform: scale(1.1);
+}
+
+/* Phần nội dung chữ bên dưới */
+.graphic-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Để nút luôn nằm dưới cùng nếu nội dung ngắn dài khác nhau */
+}
+
+.graphic-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.graphic-desc {
+    font-size: 0.9rem;
+    color: #aabdd1;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Nút bấm xem chi tiết */
+.graphic-btn {
+    margin-top: auto; /* Đẩy nút xuống đáy thẻ */
+    display: inline-block;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+    border: 1px solid #3B9797;
+    border-radius: 8px;
+    color: #3B9797;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.graphic-btn:hover {
+    background-color: #3B9797;
+    color: #fff;
+}
+/* --- Style 2: Neon Glow --- */
+#production .prod-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px; /* Dãn chữ rộng ra cho thoáng */
+    
+    /* Tạo bóng phát sáng màu xanh dương */
+    text-shadow: 
+        0 0 10px #3b82f6,
+        0 0 20px #3b82f6,
+        0 0 40px #3b82f6;
+        
+    transition: all 0.3s ease;
+}
+
+/* Khi di chuột vào thì sáng rực lên */
+#production .prod-title:hover {
+    text-shadow: 
+        0 0 20px #3b82f6,
+        0 0 40px #3b82f6,
+        0 0 80px #3b82f6;
+    transform: scale(1.05); /* Phóng to nhẹ */
+}
+/* --- SECTION CONTACT --- */
+.sec-contact {
+    padding: 60px 0 30px 0;
+    background-color: #132440; /* Màu nền tối nhất (Primary Dark) */
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Tiêu đề section */
+.sec-contact .main-title {
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Flexbox chứa các icon */
+.contact-socials {
+    display: flex;
+    justify-content: center;
+    gap: 25px; /* Khoảng cách giữa các icon */
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+/* Style chung cho từng ô icon */
+.social-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: 80px;
+    height: 80px; /* Hình vuông */
+    border-radius: 50%; /* Bo tròn thành hình tròn */
+    background: rgba(255, 255, 255, 0.05); /* Nền mờ */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Icon bên trong */
+.social-box .icon {
+    font-size: 28px;
+    color: #fff;
+    transition: transform 0.4s ease;
+    z-index: 2;
+}
+
+/* Chữ tên mạng xã hội (Ẩn đi, hiện khi hover hoặc giữ ẩn tùy ý) */
+.social-box .text {
+    position: absolute;
+    bottom: -20px;
+    font-size: 0.7rem;
+    color: #fff;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+/* --- HIỆU ỨNG HOVER --- */
+.social-box:hover {
+    transform: translateY(-10px); /* Bay lên */
+    border-color: transparent;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Màu riêng cho từng mạng xã hội khi Hover */
+.social-box.gmail:hover { background: #EA4335; }
+.social-box.phone:hover { background: #34A853; }
+.social-box.facebook:hover { background: #1877F2; }
+.social-box.instagram:hover { 
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); 
+}
+.social-box.tiktok:hover { background: #000000; border: 1px solid #fff; }
+
+/* Khi hover thì icon to lên một chút */
+.social-box:hover .icon {
+    transform: scale(1.2);
+}
+
+/* Phần Copyright cuối cùng */
+.footer-copyright {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+}
+
+.footer-copyright p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.footer-copyright b {
+    color: #f5c857; /* Màu vàng điểm nhấn */
+}
+
+/* Responsive cho mobile: Các icon nhỏ lại chút */
+@media (max-width: 768px) {
+    .social-box {
+        width: 60px;
+        height: 60px;
+    }
+    .social-box .icon {
+        font-size: 22px;
+    }
+    .contact-socials {
+        gap: 15px;
+    }
+}

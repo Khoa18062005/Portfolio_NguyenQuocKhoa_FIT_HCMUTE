@@ -1,0 +1,235 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+/* Thiết lập các biến CSS (Custom Properties) để dễ dàng quản lý màu sắc và thẩm mỹ. */
+:root{
+    --primary-color: #BF092F;      /* Màu chính (đen) cho chữ và chi tiết */
+    --accent-color: #f5c857;    /* Màu nhấn (vàng cam) tạo sự nổi bật */
+    --text-color: #132440;         /* Màu chữ cơ bản */
+    --white: #fff;              /* Màu nền trắng */
+    --padding-y: 15px;          /* Biến cho đệm trên/dưới */
+    --font-size: 50px;
+    --background-color: #16476A;
+}
+
+.main-header{
+    width: 100%;
+    /* Cố định header bên trên đầu trang */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Đảm bảo header luôn nằm trên các nội dung khác */
+    
+    background-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    transition: background-color 0.3s esae;
+}
+.header-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    max-width: 1200px;
+    margin: 0, auto;
+    padding: var(--padding-y) 20px;
+}
+.header-logo{
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--white);
+    letter-spacing: -0,5px;
+    padding: var(--padding-y);
+}
+.header-avatar{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover; /* Đảm bảo hình ảnh đc căn giữa mà vẫn không bị méo*/
+    border: 3px solid var(--accent-color);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+.header-profile{
+    align-items: center;
+}
+/* Control Menu */
+.header-nav ul{
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+.header-nav li{
+    margin-left: 30px; 
+}
+.header-nav a{
+    text-decoration: none;
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px; /* Tạo khoảng cách chữ nhẹ */
+    padding: 10px 0;
+    position: relative; /* Tạo hiệu ứng gạch chân */
+    transition: color 0.3s ease;
+}
+.header-nav a:hover,
+.header-nav a:active{
+    color: var(--accent-color);
+}
+/* Tạo gạch chân ẩn */
+.header-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; 
+    left: 0;
+    width: 0; /* KHỞI TẠO: Chiều rộng bằng 0 (ẩn) */
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease; /* Áp dụng chuyển động mượt mà cho thuộc tính width */
+}
+
+/* KÍCH HOẠT gạch chân khi hover/active */
+.header-nav a:hover::after,
+.header-nav a.active::after {
+    width: 100%; /* Chiều rộng 100% (gạch chân mở ra) */
+}
+
+/* CSS cho section 1 về nút home */
+.sec-home{
+    margin-top: 80px;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: space-evenly;
+    padding: 10px 10px;
+}
+.picture-sec1{
+    width: 450px;
+    height: 100hv;
+    object-fit:cover;
+    margin-bottom: -10px;
+}
+.text-home{
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.auto-type {
+    color: #fff; /* Màu chữ chạy */
+    border-bottom: 3px solid rgba(255,255,255,0.5); /* Gạch chân nhẹ nếu thích */
+}
+.text-home h5{
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 30px;
+    background-color: var(--accent-color);
+    color: var(--background-color);
+}
+
+/*CSS cho phần section 2 nút about*/
+.sec-about{
+    width: 100%;
+    min-height: 100vh;
+    scroll-margin-top: 80px;
+    background-color: var(--accent-color);
+    display: flex;
+    justify-content: space-evenly;
+    padding: 30px 30px;
+}
+.picture-sec2{
+    width: 40vw;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    background-color: blue;
+}
+.right-sec2{
+    width: 60vw;
+    min-height: 100vh;
+}
+.picture-sec2 img{
+    width: 40vw;
+    min-height: 100vh;
+    object-fit: cover; /* Đảm bảo hình ảnh đc căn giữa mà vẫn không bị méo*/
+    border-radius: 20px;
+    animation: pulse-blue 2s infinite;
+}
+.nav-sec2{
+    display: flex;
+}
+.sec2-btn{
+    background-color: var(--background-color);
+    border: none;
+    color: white;
+    width: 150px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+.sec2-btn:hover{
+    animation: pulse-blue 1.5s infinite;
+}
+.nav-sec2{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.text-sec2{
+    padding: 5px 30px;
+}
+.text-sec2 h1{
+    color: var(--background-color);
+}
+.text-sec2 p{
+    color: rgba(22,71,106,0.6);
+}
+.right-text{
+    margin-top: 10px;
+}
+/* Animation của css */
+@keyframes pulse-red {
+    0% {
+        /* Bắt đầu: Bóng nằm sát nút, đậm màu */
+        box-shadow: 0 0 0 0 rgba(191, 9, 47, 0.7);
+    }
+    70% {
+        /* Giữa chừng: Bóng lan rộng ra 15px và mờ dần (độ trong suốt về 0) */
+        box-shadow: 0 0 0 15px rgba(191, 9, 47, 0);
+    }
+    100% {
+        /* Kết thúc: Biến mất hẳn */
+        box-shadow: 0 0 0 0 rgba(191, 9, 47, 0);
+    }
+}
+@keyframes pulse-blue {
+    0% {
+        /* Bắt đầu: Bóng nằm sát nút, đậm màu */
+        box-shadow: 0 0 0 0 rgba(22, 71, 106, 0.7);
+    }
+    70% {
+        /* Giữa chừng: Bóng lan rộng ra 15px và mờ dần (độ trong suốt về 0) */
+        box-shadow: 0 0 0 15px rgba(22, 71, 106, 0);
+    }
+    100% {
+        /* Kết thúc: Biến mất hẳn */
+        box-shadow: 0 0 0 0 rgba(22, 71, 106, 0);
+    }
+}
+@keyframes header-change{
+    100% {
+        /* Kết thúc: Biến mất hẳn */
+        background-color: rgba(22, 71, 106);
+    }
+}
